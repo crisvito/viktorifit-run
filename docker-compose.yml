@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: viktorifit
+      MYSQL_ROOT_PASSWORD: viktoria03
+    ports:
+      - "3307:3306"
+
+  ml-service:
+    image: crisvito/viktorifit-ml
+    ports:
+      - "8000:8000"
+
+  backend-service:
+    image: crisvito/viktorifit-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - ml-service
+    # Ini kuncinya: Membaca file .env yang dibuat oleh dosen
+    env_file:
+      - .env  
+
+  frontend-service:
+    image: crisvito/viktorifit-frontend
+    ports:
+      - "5173:80"
