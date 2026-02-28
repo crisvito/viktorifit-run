@@ -23,7 +23,7 @@ services:
       - ml-service
     # Ini kuncinya: Membaca file .env yang dibuat oleh dosen
     env_file:
-      - .env  
+      - .env
 
   frontend-service:
     image: crisvito/viktorifit-frontend
